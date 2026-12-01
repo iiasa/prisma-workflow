@@ -1,0 +1,18 @@
+- Sustainability Dimension:
+    - Baseline:
+        description: Reference scenario with no climate target. Preferably including current climate policies.
+    - Climate:
+        description: In line with at least C3 (AR6) climate target.
+    - Nature:
+        description: Achievement of environmental integrity sustainability goals, including biodiversity, maintainaing natural stocks,
+          environmentally friendly production, protection of biomes, etc.
+    - Resources:
+        description: Limiting resource use and throughput of human activities via technological or lifestyle/behavioural changes.
+    - Access:
+        description: Elimination of energy, water, and food deprivation. 
+    - Health:
+        description: Achievement of improved heal via e.g. improved diets, improved air quality, sanitation, etc.
+    - Peace:
+        description: Improved governance, equality, participation and reduced conflict.
+    - Sustainability:
+        description: Combination of sustainability dimensions. 
