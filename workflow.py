@@ -33,7 +33,7 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
     if FOUND_MAGICC:
         df = df.filter(region="World", keep=False).append(
             MAGICCProcessor(
-                workflow=Workflow.SCI_V2_2_ALPHA,
+                workflow=Workflow.SCI_V1_1,
                 run_type=MAGICCRunType.COMPLETE,
                 magicc_worker_number=4,
                 magicc_variables=SCI_OUTPUT_VARIABLES_DIAGNOSTIC,
