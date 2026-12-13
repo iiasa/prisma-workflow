@@ -20,16 +20,14 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
 
     # Run the validation and region-processing
     definition = DataStructureDefinition(here / "definitions")
+    processor = [
+        RegionProcessor.from_directory(here / "mappings", definition),
+        ScenarioCompassProcessor(),
+    ]
 
-    df = process(
-        df,
-        definition,
-        processor=[
-            RegionProcessor.from_directory(here / "mappings", definition),
-            ScenarioCompassProcessor(),
-        ],
-    )
+    df = process(df, definition, processor=processor)
 
+    # Run climate-processing
     if FOUND_MAGICC:
         df = df.filter(region="World", keep=False).append(
             MAGICCProcessor(
