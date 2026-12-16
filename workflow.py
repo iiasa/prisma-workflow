@@ -20,29 +20,21 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
 
     # Run the validation and region-processing
     definition = DataStructureDefinition(here / "definitions")
+    processor = [
+        RegionProcessor.from_directory(here / "mappings", definition),
+        ScenarioCompassProcessor(),
+    ]
 
-    df = process(
-        df,
-        definition,
-        processor=[
-            RegionProcessor.from_directory(here / "mappings", definition),
-            ScenarioCompassProcessor(),
-        ],
-    )
+    df = process(df, definition, processor=processor)
 
+    # Run climate-processing
     if FOUND_MAGICC:
-        df = df.filter(region="World", keep=False).append(
-            MAGICCProcessor(
-                workflow=Workflow.SCI_V2_2_ALPHA,
-                run_type=MAGICCRunType.COMPLETE,
-                magicc_worker_number=4,
-                magicc_variables=SCI_OUTPUT_VARIABLES_DIAGNOSTIC,
-                include_input_data=True,
-            ).apply(df.filter(region="World"))
-        )
-        # manual fix for https://github.com/iiasa/climate-processor/issues/105
-        df.rename(unit={"GtC / yr": "Gt C/yr"}, inplace=True)
-        df.rename(unit={"GtC/yr": "Gt C/yr"}, inplace=True)
-        df.rename(unit={"MtCH4/yr": "Mt CH4/yr"}, inplace=True)
+        df = MAGICCProcessor(
+            workflow=Workflow.SCI_V1_1,
+            run_type=MAGICCRunType.COMPLETE,
+            magicc_worker_number=4,
+            magicc_variables=SCI_OUTPUT_VARIABLES_DIAGNOSTIC,
+            include_input_data=True,
+        ).apply(df)
 
     return df
