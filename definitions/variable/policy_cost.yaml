@@ -1,0 +1,6 @@
+- Policy Cost|Additional Total Energy System Cost:
+    unit: billion USD_2010/yr
+- Policy Cost|Consumption Loss:
+    unit: billion USD_2010/yr
+- Policy Cost|GDP Loss:
+    unit: billion USD_2010/yr
