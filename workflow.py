@@ -4,8 +4,8 @@ from typing import Any
 import pyam
 from nomenclature import (
     DataStructureDefinition,
-    RegionProcessor,
     RegionAggregationMapping,
+    RegionProcessor,
     process,
 )
 from nomenclature.processor import Processor
